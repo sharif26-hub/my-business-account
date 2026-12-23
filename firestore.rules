@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the two existing, verified business accounts may access shared data.
+    // The application sync document is businesses/main.
+    match /businesses/{documentId} {
+      allow read, write: if documentId == 'main'
+        && request.auth != null
+        && request.auth.uid in [
+          'XnL2U6YEkfUvIvBvgnKboHjYrUQ2',
+          'FFpEAXHBMpZoAPw0xvZVo0Ipqkk2'
+        ];
+    }
+  }
+}
