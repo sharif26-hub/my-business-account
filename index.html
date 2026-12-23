@@ -87,6 +87,18 @@ async function loginBusiness(ev){
   btn.disabled=false;btn.textContent='Login';
  }
 }
+businessAuth.onAuthStateChanged(user=>{
+ if(!user)return;
+ const role=user.uid===BUSINESS_UIDS.admin?'admin':user.uid===BUSINESS_UIDS.user?'user':null;
+ if(!role){businessAuth.signOut();return;}
+ businessRole=role;
+ const gate=document.getElementById('authGate'),session=document.getElementById('businessSession');
+ if(gate)gate.style.display='none';
+ if(session)session.style.display='flex';
+ const roleLabel=document.getElementById('sessionRole');if(roleLabel)roleLabel.textContent=role.toUpperCase();
+ applyBusinessRole();
+ startBusinessSync().catch(e=>{console.error('Business sync restore failed',e);showSyncNotice('Sync চালু হয়নি: '+(e.message||'Rules পরীক্ষা করুন।'));});
+});
 function logoutBusiness(){businessRole=null;businessAuth.signOut().finally(()=>{document.getElementById('authGate').style.display='flex';document.getElementById('businessSession').style.display='none';document.getElementById('loginPassword').value='';});}
 function applyBusinessRole(){const isAdmin=businessRole==='admin';document.querySelectorAll('button.bad').forEach(b=>{if(!isAdmin)b.style.display='none';});}
 const tabs=['Dashboard','Sales','Extra','Purchase','Expenses','Customers','Suppliers','Stock','Profit & Loss','Reports','Settings'];const icons=['⌂','🛒','⊕','▣','▤','♟','▰','⬡','↗','▥','⚙'];let db;try{db=JSON.parse(localStorage.getItem('businessV2'))||{entries:[],products:[],customers:[],suppliers:[],name:'Sharif Mia',currency:'৳'}}catch(e){db={entries:[],products:[],customers:[],suppliers:[],name:'Sharif Mia',currency:'৳'}}let current='Dashboard';const $=id=>document.getElementById(id);
@@ -107,7 +119,7 @@ function businessSettingsPayload(){const x={};['name','shop','address','currency
 function businessRecordPayload(collection,item){return {collection,data:item,deleted:false,updatedAt:Number(item._syncUpdatedAt)||Date.now()};}
 function localSyncBaseline(){try{return JSON.parse(localStorage.getItem(BUSINESS_SYNC_BASELINE_KEY)||'{}')||{}}catch(e){return {}}}
 function writeSyncBaseline(){const b={};BUSINESS_SYNC_COLLECTIONS.forEach(c=>(db[c]||[]).forEach(x=>{if(x._syncId)b[c+'_'+x._syncId]=JSON.stringify(x)}));b.settings=JSON.stringify(businessSettingsPayload());businessSyncBaseline=b;try{localStorage.setItem(BUSINESS_SYNC_BASELINE_KEY,JSON.stringify(b))}catch(e){}}
-function ensureLocalSyncIds(){BUSINESS_SYNC_COLLECTIONS.forEach(c=>{if(!Array.isArray(db[c]))db[c]=[];db[c].forEach(x=>{if(!x._syncId)x._syncId=String(x.id??(crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'_'+Math.random().toString(36).slice(2)));if(!x._syncUpdatedAt)x._syncUpdatedAt=Date.now();});});}
+function ensureLocalSyncIds(){BUSINESS_SYNC_COLLECTIONS.forEach(c=>{if(!Array.isArray(db[c]))db[c]=[];db[c].forEach(x=>{if(!x._syncId)x._syncId=String(x.id??(crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'_'+Math.random().toString(36).slice(2)));if(!x._syncUpdatedAt)x._syncUpdatedAt=0;});});}
 async function uploadBusinessRecord(id,payload){await businessFirestore.collection('businesses').doc('main').collection('records').doc(id).set(payload);}
 async function mergeRemoteBusinessRecord(doc){
  const v=doc.data(),id=doc.id;if(!v||!v.collection)return false;
@@ -160,6 +172,7 @@ async function startBusinessSync(){
  if(!window.businessAuth||!businessAuth.currentUser||!firebase.firestore)return;
  if(businessSyncUnsubscribe){businessSyncUnsubscribe();businessSyncUnsubscribe=null;}
  businessFirestore=firebase.firestore();
+ try{await businessFirestore.enablePersistence({synchronizeTabs:true});}catch(e){if(e.code!=='failed-precondition'&&e.code!=='unimplemented')console.warn('Firestore offline persistence unavailable',e);}
  await reconcileBusinessSync();
  businessSyncReady=true;
  businessSyncUnsubscribe=businessFirestore.collection('businesses').doc('main').collection('records').onSnapshot(snapshot=>{
