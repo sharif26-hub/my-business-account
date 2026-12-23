@@ -8,4 +8,9 @@ for (const file of ['index.html']) {
   if (!fs.existsSync(src)) throw new Error(`Missing required app file: ${file}`);
   fs.copyFileSync(src, path.join(out, file));
 }
-console.log('Copied the existing app into www/.');
+const assetSrc = path.join(root, 'assets', 'app-logo.png');
+const assetOut = path.join(out, 'assets');
+fs.mkdirSync(assetOut, { recursive: true });
+if (!fs.existsSync(assetSrc)) throw new Error('Missing app logo asset');
+fs.copyFileSync(assetSrc, path.join(assetOut, 'app-logo.png'));
+console.log('Copied app and logo into www/.');

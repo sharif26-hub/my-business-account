@@ -16,7 +16,10 @@
     "@capacitor/cli": "^7.4.3",
     "@capacitor/core": "^7.4.3",
     "electron": "^35.2.1",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "@capacitor/assets": "^3.0.5",
+    "sharp": "^0.33.5",
+    "png-to-ico": "^2.1.8"
   },
   "build": {
     "appId": "com.sharifmia.mybusinessaccount",
@@ -24,7 +27,8 @@
     "files": [
       "index.html",
       "electron/**/*",
-      "package.json"
+      "package.json",
+      "assets/**/*"
     ],
     "directories": {
       "output": "dist"
@@ -33,7 +37,8 @@
       "target": [
         "portable"
       ],
-      "artifactName": "My-Business-Account-Setup-${version}.exe"
+      "artifactName": "My-Business-Account-Setup-${version}.exe",
+      "icon": "assets/app-icon.ico"
     }
   }
 }
