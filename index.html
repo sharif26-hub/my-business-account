@@ -118,7 +118,7 @@ function syncRecordId(collection,item){if(!item._syncId)item._syncId=(crypto&&cr
 function businessSettingsPayload(){const x={};['name','shop','address','currency','photo','dueMessageTemplate','lastOpenedDate'].forEach(k=>{if(db[k]!==undefined)x[k]=db[k]});return x;}
 function businessRecordPayload(collection,item){return {collection,data:item,deleted:false,updatedAt:Number(item._syncUpdatedAt)||Date.now()};}
 function localSyncBaseline(){try{return JSON.parse(localStorage.getItem(BUSINESS_SYNC_BASELINE_KEY)||'{}')||{}}catch(e){return {}}}
-function writeSyncBaseline(){const b={};BUSINESS_SYNC_COLLECTIONS.forEach(c=>(db[c]||[]).forEach(x=>{if(x._syncId)b[c+'_'+x._syncId]=JSON.stringify(x)}));b.settings=JSON.stringify(businessSettingsPayload());businessSyncBaseline=b;try{localStorage.setItem(BUSINESS_SYNC_BASELINE_KEY,JSON.stringify(b))}catch(e){}}
+function writeSyncBaseline(){const b={};BUSINESS_SYNC_COLLECTIONS.forEach(c=>(db[c]||[]).forEach(x=>{if(x._syncId)b[c+'_'+x._syncId]=JSON.stringify(x)}));b.settings=JSON.stringify(businessSettingsPayload());b.settingsUpdatedAt=Number(businessSyncBaseline.settingsUpdatedAt||0);businessSyncBaseline=b;try{localStorage.setItem(BUSINESS_SYNC_BASELINE_KEY,JSON.stringify(b))}catch(e){}}
 function ensureLocalSyncIds(){BUSINESS_SYNC_COLLECTIONS.forEach(c=>{if(!Array.isArray(db[c]))db[c]=[];db[c].forEach(x=>{if(!x._syncId)x._syncId=String(x.id??(crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'_'+Math.random().toString(36).slice(2)));if(!x._syncUpdatedAt)x._syncUpdatedAt=0;});});}
 async function uploadBusinessRecord(id,payload){await businessFirestore.collection('businesses').doc('main').collection('records').doc(id).set(payload);}
 async function mergeRemoteBusinessRecord(doc){
@@ -142,6 +142,7 @@ async function mergeRemoteBusinessRecord(doc){
  return true;
 }
 async function reconcileBusinessSync(){
+ businessSyncBaseline=localSyncBaseline();
  ensureLocalSyncIds();
  const ref=businessFirestore.collection('businesses').doc('main').collection('records');
  const snap=await ref.get();
@@ -162,8 +163,9 @@ async function reconcileBusinessSync(){
  if(!settingsDoc)await uploadBusinessRecord(settingsId,{collection:'settings',data:businessSettingsPayload(),deleted:false,updatedAt:settingsAt});
  else{
   const remote=settingsDoc.data();
-  if(Number(remote.updatedAt||0)>Number(businessSyncBaseline.settingsUpdatedAt||0))Object.assign(db,remote.data||{});
-  else await uploadBusinessRecord(settingsId,{collection:'settings',data:businessSettingsPayload(),deleted:false,updatedAt:Math.max(settingsAt,Number(remote.updatedAt||0)+1)});
+  if(businessSyncBaseline.settings!==undefined&&businessSyncBaseline.settings!==JSON.stringify(businessSettingsPayload()))await uploadBusinessRecord(settingsId,{collection:'settings',data:businessSettingsPayload(),deleted:false,updatedAt:Math.max(settingsAt,Number(remote.updatedAt||0)+1)});
+  else Object.assign(db,remote.data||{});
+  businessSyncBaseline.settingsUpdatedAt=Number(remote.updatedAt||0);
  }
  writeSyncBaseline();
  try{localStorage.setItem('businessV2',JSON.stringify(db))}catch(e){}
