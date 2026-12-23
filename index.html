@@ -135,7 +135,7 @@ async function mergeRemoteBusinessRecord(doc){
  const at=Number(v.updatedAt||v.data?._syncUpdatedAt||0);
  const idx=arr.findIndex(x=>String(x._syncId)===sid);
  const localAt=idx>=0?Number(arr[idx]._syncUpdatedAt||0):0;
- if(at<=localAt)return false;
+ if(idx>=0&&at<=localAt)return false;
  if(v.deleted){if(idx>=0)arr.splice(idx,1);return true;}
  const record={...v.data,_syncId:sid,_syncUpdatedAt:at};
  if(idx>=0)arr[idx]=record;else arr.push(record);
@@ -152,7 +152,7 @@ async function reconcileBusinessSync(){
  for(const c of BUSINESS_SYNC_COLLECTIONS){
   for(const item of db[c]){
    const id=syncRecordId(c,item);currentIds.add(id);
-   if(!remoteIds.has(id))await uploadBusinessRecord(id,businessRecordPayload(c,item));
+   if(!remoteIds.has(id)){if(!item._syncUpdatedAt)item._syncUpdatedAt=Date.now();await uploadBusinessRecord(id,businessRecordPayload(c,item));}
    else{
     const remote=snap.docs.find(d=>d.id===id),rv=remote&&remote.data();
     if(rv&&!rv.deleted&&Number(item._syncUpdatedAt||0)>Number(rv.updatedAt||0))await uploadBusinessRecord(id,businessRecordPayload(c,item));
