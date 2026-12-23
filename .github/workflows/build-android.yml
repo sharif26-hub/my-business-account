@@ -22,6 +22,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm install
+      - run: node scripts/check-html.cjs
       - run: npm run copy:web
       - run: npx cap add android
       - run: npm run cap:sync
