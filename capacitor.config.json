@@ -1,0 +1,12 @@
+{
+  "appId": "com.sharifmia.mybusinessaccount",
+  "appName": "My Business Account",
+  "webDir": "www",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
