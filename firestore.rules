@@ -12,5 +12,12 @@ service cloud.firestore {
           'FFpEAXHBMpZoAPw0xvZVo0Ipqkk2'
         ];
     }
+    match /businesses/main/records/{recordId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid in [
+          'XnL2U6YEkfUvIvBvgnKboHjYrUQ2',
+          'FFpEAXHBMpZoAPw0xvZVo0Ipqkk2'
+        ];
+    }
   }
 }
