@@ -22,8 +22,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm install
+      - run: npm run copy:web
       - run: npx cap add android
-        continue-on-error: true
       - run: npm run cap:sync
       - run: chmod +x android/gradlew
       - run: cd android && ./gradlew assembleDebug
