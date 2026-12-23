@@ -1,0 +1,39 @@
+{
+  "name": "my-business-account",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Business Account desktop and Android builds",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "copy:web": "node scripts/copy-web.cjs",
+    "start": "electron .",
+    "build:win": "npm run copy:web && electron-builder --win portable",
+    "cap:sync": "npm run copy:web && cap sync android",
+    "android:open": "cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.sharifmia.mybusinessaccount",
+    "productName": "My Business Account",
+    "files": [
+      "index.html",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "My-Business-Account-Setup-${version}.exe"
+    }
+  }
+}
