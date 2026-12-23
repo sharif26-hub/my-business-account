@@ -36,6 +36,7 @@ body{background:#eaf3f8} aside{width:220px;background:linear-gradient(160deg,#00
 .customer-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.customer-subnav .primary{margin:0}
 </style><body><div id="authGate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#eaf7ef,#d8eee0);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,sans-serif"><form id="authForm" style="width:min(390px,100%);background:white;padding:26px;border-radius:18px;box-shadow:0 12px 40px #174d2b22" onsubmit="loginBusiness(event)"><h2 style="color:#176b3a;text-align:center;margin:0 0 8px">My Business Account</h2><p style="text-align:center;color:#607568;margin:0 0 22px">Secure Login</p><label style="display:block;margin:12px 0 6px;font-weight:600">Login as</label><select id="loginRole" required style="width:100%;padding:13px;border:1px solid #cbd9cf;border-radius:8px"><option value="user">User</option><option value="admin">Admin</option></select><label style="display:block;margin:14px 0 6px;font-weight:600">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter password" style="width:100%;padding:13px;border:1px solid #cbd9cf;border-radius:8px;box-sizing:border-box"><button id="loginButton" type="submit" style="width:100%;margin-top:18px;padding:13px;background:#176b3a;color:white;border:0;border-radius:8px;font-weight:bold">Login</button><p id="loginError" style="color:#c62828;text-align:center;font-size:13px"></p></form></div>
 <div id="businessSession" style="display:none;position:sticky;top:0;z-index:9998;background:#176b3a;color:white;padding:7px 12px;align-items:center;justify-content:flex-end;gap:10px;font:13px Arial"><span>Signed in: <b id="sessionRole"></b></span><button type="button" onclick="logoutBusiness()" style="background:white;color:#176b3a;border:0;border-radius:6px;padding:6px 12px">Logout</button></div><aside><div class="brand"><div class="logo"><svg viewBox="0 0 100 76" width="90" height="68" aria-label="Business logo"><rect x="12" y="23" width="61" height="43" rx="3" fill="#e8fff1"/><rect x="19" y="36" width="19" height="23" fill="#32b7cf"/><rect x="43" y="36" width="22" height="16" fill="#32b7cf"/><path d="M9 24L18 7h54l10 17z" fill="#ff9b31"/><path d="M18 7h10l-4 17H9zm21 0h10v17H35zm21 0h12l10 17H65z" fill="white"/><path d="M9 24h73v6q-7 8-14 0-7 8-14 0-7 8-14 0-7 8-14 0-7 8-17 0z" fill="#ff7733"/><path d="M45 67v-9h10v9m4 0V51h10v16m4 0V43h10v24m4 0V34h10v33" fill="#86e900"/></svg></div>My Business<br>Account<small>Grow Your Business</small></div><nav id="nav"><button type="button" onclick="go('Dashboard')">Dashboard</button><button type="button" onclick="go('Sales')">Sales</button><button type="button" onclick="go('Extra')">Extra</button><button type="button" onclick="go('Purchase')">Purchase</button><button type="button" onclick="go('Expenses')">Expenses</button><button type="button" onclick="go('Customers')">Customers</button><button type="button" onclick="go('Suppliers')">Suppliers</button><button type="button" onclick="go('Stock')">Stock</button><button type="button" onclick="go('Profit & Loss')">Profit &amp; Loss</button><button type="button" onclick="go('Reports')">Reports</button><button type="button" onclick="go('Settings')">Settings</button></nav><div class="tag"><svg viewBox="0 0 100 55" width="85" height="48" aria-label="Smart business growth"><path d="M5 45h10v8H5zm17-8h10v16H22zm17-5h10v21H39zm17-8h10v29H56zm17-9h10v38H73z" fill="#a5eb18"/><path d="M4 34l17-9 10 3 17-11 10 3L84 3m-12 1 12-1-3 12" fill="none" stroke="#e4f51b" stroke-width="3"/></svg><br>Smart Business<br>Better Future</div></aside><main><div class="head"><svg class="sky" viewBox="0 0 400 90" preserveAspectRatio="none"><path fill="#008d84" d="M0 90V78h20V61h13v17h12V42h15v36h12V56h12v22h12V34h9V17h5v17h8v44h15V48h18v30h12V22h9V4h4v18h9v56h14V49h12v29h14V32h20v46h13V57h15v21h12V39h12v39h13V55h15v23h14V31h16v47h12V50h13v28h15V63h18v15h15v12z"/></svg><button type="button" class="avatar" id="avatar" onclick="go('Settings')" title="Change profile photo">👤</button><div><span class="muted">Welcome Back,</span><h1 id="adminName">Admin 👋</h1><b id="heading">Business Dashboard</b></div><div class="tools"><input type="month" id="month" aria-label="Report month"><button type="button" onclick="showNotice()" title="Notifications">🔔</button><button type="button" onclick="go('Settings')">👑 Admin</button><select id="lang" aria-label="Language" onchange="changeLang(this.value)"><option value="en">English</option><option value="bn">বাংলা</option></select></div></div><div id="content"><div class="cards"><div class="metric"><div><span class="symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h4v12H3zM11 13h4v17h-4zM19 8h4v22h-4zM2 13l9-7 6 2 9-7" fill="none" stroke-width="3"/><path d="M21 1h6v6" fill="none" stroke-width="3"/></svg></span>Total Sales<strong>৳ 0</strong></div><button onclick="go('Sales')">View Details →</button></div><div class="metric"><div><span class="symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h4l3 17h17l4-12H8" fill="none" stroke-width="3"/><circle cx="12" cy="27" r="2.5"/><circle cx="24" cy="27" r="2.5"/></svg></span>Total Purchase<strong>৳ 0</strong></div><button onclick="go('Purchase')">View Details →</button></div><div class="metric"><div><span class="symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8l20-5v6H6v3h23v16H3z"/><path d="M22 16h8v7h-8z" fill="#e98a00" stroke="#e98a00"/></svg></span>Total Expense<strong>৳ 0</strong></div><button onclick="go('Expenses')">View Details →</button></div><div class="metric"><div><span class="symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 2h12l-2 6H12zM12 10h8c7 5 11 10 8 16-2 5-22 5-24 0-3-6 1-11 8-16z"/><text x="16" y="25" text-anchor="middle" fill="#0064b9" stroke="none" font-size="16" font-weight="bold">$</text></svg></span>Total Income (Net Profit)<strong>৳ 0</strong></div><button onclick="go('Profit & Loss')">View Details →</button></div></div><div class="panels"><section class="panel"><div class="ph">▥ Monthly Overview</div><div class="pb"><div class="legend">🟢 Sales &nbsp; 🔴 Expense</div><svg class="chart" viewBox="0 0 290 160"><line x1="30" y1="25" x2="278" y2="25" stroke="#dbe5eb"/><line x1="30" y1="52.5" x2="278" y2="52.5" stroke="#dbe5eb"/><line x1="30" y1="80" x2="278" y2="80" stroke="#dbe5eb"/><line x1="30" y1="107.5" x2="278" y2="107.5" stroke="#dbe5eb"/><line x1="30" y1="135" x2="278" y2="135" stroke="#dbe5eb"/><polyline points="30,135 38,135 46,135 54,135 62,135 70,135 78,135 86,135 94,135 102,135 110,135 118,135 126,135 134,135 142,135 150,135 158,135 166,135 174,135 182,135 190,135 198,135 206,135 214,135 222,135 230,135 238,135 246,135 254,135 262,135 270,135 278,135" fill="none" stroke="#009c38" stroke-width="3"/><polyline points="30,135 38,135 46,135 54,135 62,135 70,135 78,135 86,135 94,135 102,135 110,135 118,135 126,135 134,135 142,135 150,135 158,135 166,135 174,135 182,135 190,135 198,135 206,135 214,135 222,135 230,135 238,135 246,135 254,135 262,135 270,135 278,135" fill="none" stroke="#e92d39" stroke-width="2"/><text x="38" y="151" font-size="9" text-anchor="middle" fill="#52677b">1</text><text x="70" y="151" font-size="9" text-anchor="middle" fill="#52677b">5</text><text x="110" y="151" font-size="9" text-anchor="middle" fill="#52677b">10</text><text x="150" y="151" font-size="9" text-anchor="middle" fill="#52677b">15</text><text x="190" y="151" font-size="9" text-anchor="middle" fill="#52677b">20</text><text x="230" y="151" font-size="9" text-anchor="middle" fill="#52677b">25</text><text x="278" y="151" font-size="9" text-anchor="middle" fill="#52677b">31</text></svg></div></section><section class="panel"><div class="ph">⬡ Profit & Loss<button onclick="go('Profit & Loss')">View All →</button></div><div class="pb"><div class="donut" style="background:conic-gradient(#00a83b 0 0%,#f02b39 0 0%,#f5a000 0 100%)"><div>৳ 0<small>Net income</small></div></div><div class="line">Sales <b>৳ 0</b></div><div class="line">Purchase <b>৳ 0</b></div><div class="line">Expense <b>৳ 0</b></div><div class="line">Extra <b>৳ 0</b></div><div class="line">Sales profit <b>৳ 0</b></div><div class="line">Net income <b>৳ 0</b></div></div></section><section class="panel"><div class="ph">▤ Recent Transactions<button onclick="go('Reports')">View All →</button></div><div class="pb"><div class="empty">No transactions yet</div></div></section></div><div class="lower"><section class="panel"><div class="ph">🏆 Top Selling Products<button onclick="go('Sales')">View All →</button></div><div class="pb"><div class="empty">No sales yet</div></div></section><section class="panel"><div class="ph">⬡ Stock Status<button onclick="go('Stock')">View All →</button></div><div class="pb"><div class="empty">No products added</div></div></section><section class="panel"><div class="ph">♟ Due List (Baki)<button onclick="go('Customers')">View All →</button></div><div class="pb"><div class="empty">No outstanding dues</div></div></section></div><noscript><p style="padding:12px;color:#a00">গ্রাফের নমুনা দেখা যাচ্ছে। হিসাব এন্ট্রি ও আপডেট করতে JavaScript চালু করে ব্রাউজারে খুলুন।</p></noscript></div><div class="foot">My Business Account · Local storage on this device</div></main><div class="cropbox" id="cropbox"><div class="cropcard"><h3>Crop profile photo</h3><div class="cropstage"><canvas id="cropCanvas" width="400" height="300"></canvas></div><label>Zoom <input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" oninput="drawCrop()"></label><label>Horizontal position <input id="cropX" type="range" min="0" max="100" value="50" oninput="drawCrop()"></label><label>Vertical position <input id="cropY" type="range" min="0" max="100" value="50" oninput="drawCrop()"></label><button class="primary" onclick="applyCrop()">Crop &amp; Upload</button><button type="button" onclick="closeCrop()">Cancel</button></div></div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyAAPgKriwQ8yzD1dIsBj-PGKWQd_QyJQLk",authDomain:"my-business-account-bd.firebaseapp.com",projectId:"my-business-account-bd",storageBucket:"my-business-account-bd.firebasestorage.app",messagingSenderId:"832790811726",appId:"1:832790811726:web:0520fe75a1647df0141f1f"};
 const BUSINESS_UIDS={user:"XnL2U6YEkfUvIvBvgnKboHjYrUQ2",admin:"FFpEAXHBMpZoAPw0xvZVo0Ipqkk2"};
@@ -68,6 +69,7 @@ async function loginBusiness(ev){
    throw new Error('এই অ্যাকাউন্টের অনুমতি সঠিক নয়।');
   }
   businessRole=role;
+  startBusinessSync().catch(e=>{console.error('Business sync startup failed',e);showSyncNotice('Sync চালু হয়নি: '+(e.message||'Firebase settings পরীক্ষা করুন।'));});
   document.getElementById('authGate').style.display='none';
   document.getElementById('businessSession').style.display='flex';
   document.getElementById('sessionRole').textContent=role.toUpperCase();
@@ -90,7 +92,107 @@ function applyBusinessRole(){const isAdmin=businessRole==='admin';document.query
 const tabs=['Dashboard','Sales','Extra','Purchase','Expenses','Customers','Suppliers','Stock','Profit & Loss','Reports','Settings'];const icons=['⌂','🛒','⊕','▣','▤','♟','▰','⬡','↗','▥','⚙'];let db;try{db=JSON.parse(localStorage.getItem('businessV2'))||{entries:[],products:[],customers:[],suppliers:[],name:'Sharif Mia',currency:'৳'}}catch(e){db={entries:[],products:[],customers:[],suppliers:[],name:'Sharif Mia',currency:'৳'}}let current='Dashboard';const $=id=>document.getElementById(id);
 const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 // Daily rollover is logical only: historical transactions remain permanently available in Reports.
-if(db.lastOpenedDate!==today()){db.lastOpenedDate=today();save()}try{$('month').value=today().slice(0,7)}catch(e){};$('month').onchange=()=>render();function save(){try{localStorage.setItem('businessV2',JSON.stringify(db))}catch(e){alert('Storage unavailable. Open in a browser that supports local storage; this entry may not persist.')}}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function money(n){return esc(db.currency)+' '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}function go(t){current=t;render()}function entries(){return db.entries.filter(e=>e.date.startsWith($('month').value))}function sum(a,t){return a.filter(e=>e.type===t).reduce((s,e)=>s+e.amount,0)}function panel(title,body,tab){return `<section class="panel"><div class="ph">${title}${tab?`<button onclick="go('${tab}')">View All →</button>`:''}</div><div class="pb">${body}</div></section>`}const metricIcons={Sales:'<path d="M3 18h4v12H3zM11 13h4v17h-4zM19 8h4v22h-4zM2 13l9-7 6 2 9-7" fill="none" stroke-width="3"/><path d="M21 1h6v6" fill="none" stroke-width="3"/>',Purchase:'<path d="M2 4h4l3 17h17l4-12H8" fill="none" stroke-width="3"/><circle cx="12" cy="27" r="2.5"/><circle cx="24" cy="27" r="2.5"/>',Expenses:'<path d="M3 8l20-5v6H6v3h23v16H3z"/><path d="M22 16h8v7h-8z" fill="#e98a00" stroke="#e98a00"/>','Profit & Loss':'<path d="M10 2h12l-2 6H12zM12 10h8c7 5 11 10 8 16-2 5-22 5-24 0-3-6 1-11 8-16z"/><text x="16" y="25" text-anchor="middle" fill="#0064b9" stroke="none" font-size="16" font-weight="bold">$</text>'};
+if(db.lastOpenedDate!==today()){db.lastOpenedDate=today();save()}try{$('month').value=today().slice(0,7)}catch(e){};$('month').onchange=()=>render();
+const BUSINESS_SYNC_COLLECTIONS=['entries','products','customers','suppliers','duePayments'];
+const BUSINESS_SYNC_BASELINE_KEY='businessV2_syncBaseline_v1';
+let businessFirestore=null,businessSyncUnsubscribe=null,businessSyncBusy=false,businessSyncReady=false;
+let businessSyncBaseline={};
+function showSyncNotice(message){
+ let n=document.getElementById('businessSyncNotice');
+ if(!n){n=document.createElement('div');n.id='businessSyncNotice';n.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;padding:10px 14px;border-radius:10px;background:#173f2b;color:#fff;font:14px sans-serif;box-shadow:0 3px 14px #0003';document.body.appendChild(n);}
+ n.textContent=message;n.hidden=false;
+}
+function syncRecordId(collection,item){if(!item._syncId)item._syncId=(crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+'_'+Math.random().toString(36).slice(2));return collection+'_'+String(item._syncId).replace(/[^a-zA-Z0-9_-]/g,'_');}
+function businessSettingsPayload(){const x={};['name','shop','address','currency','photo','dueMessageTemplate','lastOpenedDate'].forEach(k=>{if(db[k]!==undefined)x[k]=db[k]});return x;}
+function businessRecordPayload(collection,item){return {collection,data:item,deleted:false,updatedAt:Number(item._syncUpdatedAt)||Date.now()};}
+function localSyncBaseline(){try{return JSON.parse(localStorage.getItem(BUSINESS_SYNC_BASELINE_KEY)||'{}')||{}}catch(e){return {}}}
+function writeSyncBaseline(){const b={};BUSINESS_SYNC_COLLECTIONS.forEach(c=>(db[c]||[]).forEach(x=>{if(x._syncId)b[c+'_'+x._syncId]=JSON.stringify(x)}));b.settings=JSON.stringify(businessSettingsPayload());businessSyncBaseline=b;try{localStorage.setItem(BUSINESS_SYNC_BASELINE_KEY,JSON.stringify(b))}catch(e){}}
+function ensureLocalSyncIds(){BUSINESS_SYNC_COLLECTIONS.forEach(c=>{if(!Array.isArray(db[c]))db[c]=[];db[c].forEach(x=>{if(!x._syncId)x._syncId=String(x.id??(crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'_'+Math.random().toString(36).slice(2)));if(!x._syncUpdatedAt)x._syncUpdatedAt=Date.now();});});}
+async function uploadBusinessRecord(id,payload){await businessFirestore.collection('businesses').doc('main').collection('records').doc(id).set(payload);}
+async function mergeRemoteBusinessRecord(doc){
+ const v=doc.data(),id=doc.id;if(!v||!v.collection)return false;
+ if(v.collection==='settings'){
+  const local=businessSettingsPayload(),remote=v.data||{};
+  if(Number(v.updatedAt||0)>Number(businessSyncBaseline.settingsUpdatedAt||0)){
+   Object.assign(db,remote);return true;
+  }return false;
+ }
+ if(!BUSINESS_SYNC_COLLECTIONS.includes(v.collection))return false;
+ const arr=db[v.collection]||(db[v.collection]=[]),sid=String(v.data?._syncId||'');
+ if(!sid)return false;
+ const at=Number(v.updatedAt||v.data?._syncUpdatedAt||0);
+ const idx=arr.findIndex(x=>String(x._syncId)===sid);
+ const localAt=idx>=0?Number(arr[idx]._syncUpdatedAt||0):0;
+ if(at<=localAt)return false;
+ if(v.deleted){if(idx>=0)arr.splice(idx,1);return true;}
+ const record={...v.data,_syncId:sid,_syncUpdatedAt:at};
+ if(idx>=0)arr[idx]=record;else arr.push(record);
+ return true;
+}
+async function reconcileBusinessSync(){
+ ensureLocalSyncIds();
+ const ref=businessFirestore.collection('businesses').doc('main').collection('records');
+ const snap=await ref.get();
+ const remoteIds=new Set(),changed=[];
+ snap.forEach(d=>{remoteIds.add(d.id);if(mergeRemoteBusinessRecord(d))changed.push(d.id)});
+ const currentIds=new Set();
+ for(const c of BUSINESS_SYNC_COLLECTIONS){
+  for(const item of db[c]){
+   const id=syncRecordId(c,item);currentIds.add(id);
+   if(!remoteIds.has(id))await uploadBusinessRecord(id,businessRecordPayload(c,item));
+   else{
+    const remote=snap.docs.find(d=>d.id===id),rv=remote&&remote.data();
+    if(rv&&!rv.deleted&&Number(item._syncUpdatedAt||0)>Number(rv.updatedAt||0))await uploadBusinessRecord(id,businessRecordPayload(c,item));
+   }
+  }
+ }
+ const settingsId='settings',settingsDoc=snap.docs.find(d=>d.id===settingsId),settingsAt=Date.now();
+ if(!settingsDoc)await uploadBusinessRecord(settingsId,{collection:'settings',data:businessSettingsPayload(),deleted:false,updatedAt:settingsAt});
+ else{
+  const remote=settingsDoc.data();
+  if(Number(remote.updatedAt||0)>Number(businessSyncBaseline.settingsUpdatedAt||0))Object.assign(db,remote.data||{});
+  else await uploadBusinessRecord(settingsId,{collection:'settings',data:businessSettingsPayload(),deleted:false,updatedAt:Math.max(settingsAt,Number(remote.updatedAt||0)+1)});
+ }
+ writeSyncBaseline();
+ try{localStorage.setItem('businessV2',JSON.stringify(db))}catch(e){}
+}
+async function startBusinessSync(){
+ if(!window.businessAuth||!businessAuth.currentUser||!firebase.firestore)return;
+ if(businessSyncUnsubscribe){businessSyncUnsubscribe();businessSyncUnsubscribe=null;}
+ businessFirestore=firebase.firestore();
+ await reconcileBusinessSync();
+ businessSyncReady=true;
+ businessSyncUnsubscribe=businessFirestore.collection('businesses').doc('main').collection('records').onSnapshot(snapshot=>{
+  let changed=false;snapshot.docChanges().forEach(ch=>{if(ch.type==='added'||ch.type==='modified')if(mergeRemoteBusinessRecord(ch.doc))changed=true;});
+  if(changed){try{localStorage.setItem('businessV2',JSON.stringify(db))}catch(e){}writeSyncBaseline();if(typeof render==='function')render();}
+ },err=>{console.error('Firestore listener',err);showSyncNotice('Cloud Sync সমস্যা: '+err.message);});
+ showSyncNotice(navigator.onLine?'Cloud Sync চালু হয়েছে।':'Offline: ডাটা ফোনে সেভ হচ্ছে; ইন্টারনেট এলে Sync হবে।');
+}
+async function flushBusinessSync(){
+ if(!businessSyncReady||!businessFirestore||!navigator.onLine||businessSyncBusy)return;
+ businessSyncBusy=true;
+ try{
+  ensureLocalSyncIds();
+  const prev=businessSyncBaseline||localSyncBaseline(),now=Date.now();
+  const tasks=[];
+  for(const c of BUSINESS_SYNC_COLLECTIONS){
+   const present=new Set();
+   for(const item of db[c]){
+    const id=syncRecordId(c,item);present.add(id);const json=JSON.stringify(item);
+    if(prev[id]!==json){item._syncUpdatedAt=now;tasks.push(uploadBusinessRecord(id,businessRecordPayload(c,item)));}
+   }
+   Object.keys(prev).filter(k=>k.startsWith(c+'_')&&!present.has(k)).forEach(id=>tasks.push(uploadBusinessRecord(id,{collection:c,data:{_syncId:id.slice(c.length+1)},deleted:true,updatedAt:now})));
+  }
+  const settings=JSON.stringify(businessSettingsPayload());
+  if(prev.settings!==settings)tasks.push(uploadBusinessRecord('settings',{collection:'settings',data:businessSettingsPayload(),deleted:false,updatedAt:now}));
+  await Promise.all(tasks);
+  writeSyncBaseline();
+  showSyncNotice('সব পরিবর্তন Cloud-এ Sync হয়েছে।');
+ }catch(e){console.error('Sync retry pending',e);showSyncNotice('Sync অপেক্ষমাণ—ইন্টারনেট ফিরলে আবার চেষ্টা হবে।');}
+ finally{businessSyncBusy=false;}
+}
+window.addEventListener('online',()=>{if(businessSyncReady)flushBusinessSync();});
+\nfunction save(){try{ensureLocalSyncIds();localStorage.setItem('businessV2',JSON.stringify(db));if(businessSyncReady){flushBusinessSync();}}catch(e){alert('Storage unavailable. Open in a browser that supports local storage; this entry may not persist.')}}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function money(n){return esc(db.currency)+' '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}function go(t){current=t;render()}function entries(){return db.entries.filter(e=>e.date.startsWith($('month').value))}function sum(a,t){return a.filter(e=>e.type===t).reduce((s,e)=>s+e.amount,0)}function panel(title,body,tab){return `<section class="panel"><div class="ph">${title}${tab?`<button onclick="go('${tab}')">View All →</button>`:''}</div><div class="pb">${body}</div></section>`}const metricIcons={Sales:'<path d="M3 18h4v12H3zM11 13h4v17h-4zM19 8h4v22h-4zM2 13l9-7 6 2 9-7" fill="none" stroke-width="3"/><path d="M21 1h6v6" fill="none" stroke-width="3"/>',Purchase:'<path d="M2 4h4l3 17h17l4-12H8" fill="none" stroke-width="3"/><circle cx="12" cy="27" r="2.5"/><circle cx="24" cy="27" r="2.5"/>',Expenses:'<path d="M3 8l20-5v6H6v3h23v16H3z"/><path d="M22 16h8v7h-8z" fill="#e98a00" stroke="#e98a00"/>','Profit & Loss':'<path d="M10 2h12l-2 6H12zM12 10h8c7 5 11 10 8 16-2 5-22 5-24 0-3-6 1-11 8-16z"/><text x="16" y="25" text-anchor="middle" fill="#0064b9" stroke="none" font-size="16" font-weight="bold">$</text>'};
 function metric(title,value,icon,tab){let svg=metricIcons[tab]||'';return `<div class="metric"><div><span class="symbol"><svg viewBox="0 0 32 32" aria-hidden="true">${svg}</svg></span>${title}<strong>${money(value)}</strong></div><button onclick="go('${tab}')">View Details →</button></div>`}
 function rows(a){return a.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead><tbody>${a.map(e=>`<tr><td>${esc(e.date)}</td><td><span class="pill">${esc(e.type)}</span></td><td>${esc(e.desc)}</td><td>${money(e.amount)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No transactions yet</div>'}
 function purchaseRows(a){return a.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Product</th><th>Quantity</th><th>Unit price</th><th>Total price</th>${businessRole==='admin'?'<th>Action</th>':''}</tr></thead><tbody>${a.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.desc)}</td><td>${esc(e.qty??'—')}</td><td>${money(e.price||0)}</td><td>${money(e.amount)}</td>${businessRole==='admin'?`<td><button type="button" class="bad" onclick="deletePurchase(${Number(e.id)})">Delete</button></td>`:''}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No purchase entries yet</div>'}
