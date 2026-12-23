@@ -12,6 +12,8 @@ const assets = path.join(root, 'assets');
 
   // Web logo and Windows icon.
   await fs.promises.writeFile(path.join(assets, 'app-icon.png'), png);
+  // capacitor-assets default source filename for Android launcher icons.
+  await fs.promises.writeFile(path.join(assets, 'icon.png'), png);
   await fs.promises.writeFile(path.join(assets, 'icon-only.png'), png);
   await fs.promises.writeFile(path.join(assets, 'app-logo.png'), await sharp(png).resize(512, 512).png().toBuffer());
   await fs.promises.writeFile(path.join(assets, 'app-icon.ico'), await pngToIco(png));
